@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioLearn — Explore Biology in Depth</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f0f7f4;
+            color: #1a2e2b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+        input,
+        textarea {
+            font-family: inherit;
+            outline: none;
+            border: none;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #d4e8e0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a7d5c;
+            border-radius: 12px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e5f45;
+        }
+
+        /* ---------- UTILITY ---------- */
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1a5a3a, #2a9d8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 1.15rem;
+            color: #3d5a4e;
+            max-width: 680px;
+            margin: -1rem auto 2.8rem;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn-primary {
+            background: linear-gradient(135deg, #2a7d5c, #1a9a7a);
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(26, 154, 122, 0.35);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(26, 154, 122, 0.45);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+        .btn-video {
+            background: #ff0000;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-video:hover {
+            background: #cc0000;
+            transform: scale(1.03);
+            box-shadow: 0 4px 16px rgba(255, 0, 0, 0.3);
+        }
+        .btn-explore {
+            background: #2a9d8f;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: none;
+            margin-top: 8px;
+        }
+        .btn-explore:hover {
+            background: #1a7a5a;
+            transform: scale(1.03);
+        }
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a5a3a;
+        }
+        .nav-logo span {
+            font-size: 2rem;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-weight: 500;
+            color: #2d4a3e;
+            transition: color 0.3s;
+            font-size: 0.98rem;
+        }
+        .nav-links a:hover {
+            color: #1a9a7a;
+        }
+        .nav-links .btn-nav {
+            background: linear-gradient(135deg, #2a7d5c, #1a9a7a);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .nav-links .btn-nav:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(26, 154, 122, 0.35);
+            color: #fff;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: #1a5a3a;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        /* ---------- HERO ---------- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(145deg, #e6f5ef 0%, #c8e6d9 50%, #a8d5c4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232a7d5c' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding: 40px 0;
+        }
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #0f2e26;
+            margin-bottom: 1.2rem;
+        }
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, #1a7a5a, #2abf9a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #2d4a3e;
+            max-width: 520px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-image .floating {
+            animation: float 6s ease-in-out infinite;
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.10);
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 4/3;
+            background: #d4e8e0;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 2.2rem;
+        }
+        .hero-stats div {
+            text-align: center;
+        }
+        .hero-stats .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1a5a3a;
+        }
+        .hero-stats .label {
+            font-size: 0.85rem;
+            color: #3d5a4e;
+            font-weight: 500;
+        }
+
+        /* floating particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(42, 157, 143, 0.15);
+            pointer-events: none;
+            animation: particleFloat 20s infinite alternate ease-in-out;
+        }
+        .particle:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 5%;
+            animation-duration: 22s;
+        }
+        .particle:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            right: 8%;
+            animation-duration: 18s;
+            background: rgba(42, 189, 154, 0.10);
+        }
+        .particle:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 26s;
+            background: rgba(26, 154, 122, 0.05);
+        }
+        @keyframes particleFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(30px, -40px) scale(1.2);
+            }
+        }
+
+        /* ---------- TOPICS (Main App) ---------- */
+        #mainApp {
+            display: block;
+        }
+        #topics {
+            padding: 80px 0;
+            background: #fafffd;
+        }
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 12px;
+        }
+        .topic-card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 24px 24px 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(42, 125, 92, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 60px rgba(26, 154, 122, 0.15);
+            border-color: rgba(42, 125, 92, 0.2);
+        }
+        .topic-card .topic-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 18px;
+            background: #d4e8e0;
+            margin-bottom: 18px;
+            transition: 0.4s;
+        }
+        .topic-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f2e26;
+            margin-bottom: 6px;
+        }
+        .topic-card .topic-icon {
+            font-size: 2rem;
+            margin-right: 8px;
+        }
+        .topic-card p {
+            color: #3d5a4e;
+            font-size: 0.95rem;
+            flex: 1;
+            margin: 8px 0 16px;
+        }
+        .topic-card .tag {
+            display: inline-block;
+            background: #e6f5ef;
+            color: #1a7a5a;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            align-self: flex-start;
+            margin-top: 4px;
+        }
+        .topic-card .video-link-wrap {
+            margin-top: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .topic-card .video-link-wrap .btn-video {
+            font-size: 0.8rem;
+            padding: 6px 16px;
+        }
+
+        /* ---------- FULL TOPIC PAGE ---------- */
+        #topicPage {
+            display: none;
+            background: #fafffd;
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+        .topic-page-header {
+            background: linear-gradient(135deg, #1a5a3a, #2a9d8f);
+            padding: 40px 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .topic-page-header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .topic-page-header .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .topic-page-header h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 0;
+        }
+        .topic-page-header h1 span {
+            font-size: 3.2rem;
+        }
+        .topic-page-content-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .topic-page-content-wrap .hero-img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+        .topic-page-content-wrap .toc {
+            background: #e6f5ef;
+            padding: 20px 28px;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            border-left: 6px solid #2a9d8f;
+        }
+        .topic-page-content-wrap .toc h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a5a3a;
+            margin-bottom: 0.5rem;
+        }
+        .topic-page-content-wrap .toc ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            list-style: none;
+            padding: 0;
+        }
+        .topic-page-content-wrap .toc ul li a {
+            color: #2d4a3e;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .topic-page-content-wrap .toc ul li a:hover {
+            color: #1a7a5a;
+            border-bottom-color: #1a7a5a;
+        }
+        .topic-page-content-wrap h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f2e26;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e6f5ef;
+        }
+        .topic-page-content-wrap h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1a5a3a;
+            margin: 1.8rem 0 0.8rem;
+        }
+        .topic-page-content-wrap p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #2d4a3e;
+            margin-bottom: 1.2rem;
+        }
+        .topic-page-content-wrap ul,
+        .topic-page-content-wrap ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .topic-page-content-wrap ul li,
+        .topic-page-content-wrap ol li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #2d4a3e;
+            margin-bottom: 0.4rem;
+        }
+        .topic-page-content-wrap .inline-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        .topic-page-content-wrap .img-caption {
+            text-align: center;
+            color: #6a8a7a;
+            font-size: 0.9rem;
+            margin-top: -0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .topic-page-content-wrap .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            background: #000;
+        }
+        .topic-page-content-wrap .video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .topic-page-content-wrap .highlight-box {
+            background: #e6f5ef;
+            padding: 20px 28px;
+            border-radius: 16px;
+            border-left: 6px solid #2a9d8f;
+            margin: 1.5rem 0;
+        }
+        .topic-page-content-wrap .highlight-box strong {
+            color: #1a5a3a;
+        }
+
+        /* ---------- DASHBOARD / DISCUSSIONS ---------- */
+        #dashboard {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #f0f7f4 0%, #e4f0ea 100%);
+        }
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 12px;
+        }
+        .dash-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+        .dash-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f2e26;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dash-card .sub {
+            color: #3d5a4e;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .discussion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        .discussion-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid #2a9d8f;
+            transition: 0.3s;
+        }
+        .discussion-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .discussion-item .d-head {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #1a5a3a;
+        }
+        .discussion-item .d-head span {
+            font-weight: 400;
+            color: #6a8a7a;
+            font-size: 0.8rem;
+        }
+        .discussion-item .d-body {
+            color: #2d4a3e;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .discussion-item .d-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: #6a8a7a;
+        }
+        .dash-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .dash-form input,
+        .dash-form textarea {
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: #fff;
+            border: 2px solid #e4f0ea;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .dash-form input:focus,
+        .dash-form textarea:focus {
+            border-color: #2a9d8f;
+            box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.12);
+        }
+        .dash-form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .dash-form .btn-primary {
+            padding: 14px 20px;
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+        }
+        .dash-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 12px;
+            color: #3d5a4e;
+            font-size: 0.85rem;
+        }
+        .dash-stats span {
+            background: #e6f5ef;
+            padding: 4px 14px;
+            border-radius: 30px;
+        }
+
+        /* ---------- ABOUT ---------- */
+        #about {
+            padding: 80px 0;
+            background: #fafffd;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            background: #d4e8e0;
+        }
+        .about-text h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0f2e26;
+            margin-bottom: 1rem;
+        }
+        .about-text h2 .highlight {
+            background: linear-gradient(135deg, #1a7a5a, #2abf9a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-text p {
+            color: #2d4a3e;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+        .about-text .inspire {
+            background: #e6f5ef;
+            padding: 20px 28px;
+            border-radius: 20px;
+            border-left: 6px solid #2a9d8f;
+            margin-top: 1.2rem;
+        }
+        .about-text .inspire strong {
+            color: #1a5a3a;
+        }
+
+        /* ---------- SIGN UP MODAL ---------- */
+        .modal-overlay.auth-modal {
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.auth-modal.active {
+            display: flex;
+        }
+        .modal {
+            background: #fff;
+            border-radius: 40px;
+            max-width: 460px;
+            width: 100%;
+            padding: 40px 36px;
+            box-shadow: 0 60px 120px rgba(0, 0, 0, 0.2);
+            animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        @keyframes modalIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.8rem;
+            background: none;
+            color: #6a8a7a;
+            transition: 0.3s;
+        }
+        .modal .close-modal:hover {
+            color: #1a5a3a;
+            transform: rotate(90deg);
+        }
+        .modal h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f2e26;
+            margin-bottom: 4px;
+        }
+        .modal .sub {
+            color: #3d5a4e;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .modal form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .modal form input {
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 2px solid #e4f0ea;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: #f8fbfa;
+        }
+        .modal form input:focus {
+            border-color: #2a9d8f;
+            box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.10);
+            background: #fff;
+        }
+        .modal form .btn-primary {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            font-size: 1.05rem;
+            border: none;
+        }
+        .modal .switch-auth {
+            text-align: center;
+            margin-top: 18px;
+            color: #3d5a4e;
+            font-size: 0.9rem;
+        }
+        .modal .switch-auth a {
+            color: #1a7a5a;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal .switch-auth a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: #0f2e26;
+            color: #b8d5c8;
+            padding: 40px 0 28px;
+        }
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        footer .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        footer .logo span {
+            font-size: 1.6rem;
+        }
+        footer .copy {
+            font-size: 0.9rem;
+        }
+        footer .socials {
+            display: flex;
+            gap: 18px;
+        }
+        footer .socials a {
+            color: #b8d5c8;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        footer .socials a:hover {
+            color: #fff;
+        }
+
+        /* ---------- TOAST ---------- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 4000;
+            background: #0f2e26;
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 420px;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast.success {
+            border-left: 6px solid #2abf9a;
+        }
+        .toast.error {
+            border-left: 6px solid #e74c3c;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-image .floating {
+                max-width: 80%;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-text .inspire {
+                text-align: left;
+            }
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+            .topic-page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(12px);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                padding: 30px 24px;
+                border-radius: 0 0 32px 32px;
+                gap: 20px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-text h1 {
+                font-size: 2.6rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .modal {
+                padding: 30px 24px;
+            }
+            .topics-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .topic-page-header h1 {
+                font-size: 1.8rem;
+            }
+            .topic-page-content-wrap h2 {
+                font-size: 1.6rem;
+            }
+            .topic-page-content-wrap h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .dash-card {
+                padding: 20px;
+            }
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .topic-page-header {
+                padding: 30px 0;
+            }
+            .topic-page-header h1 {
+                font-size: 1.4rem;
+                flex-wrap: wrap;
+            }
+            .topic-page-content-wrap {
+                padding: 0 16px;
+            }
+        }
+
+        /* discussion empty state */
+        .empty-state {
+            color: #6a8a7a;
+            text-align: center;
+            padding: 30px 10px;
+            font-style: italic;
+        }
+
+        /* badge for signed in user */
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e6f5ef;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1a5a3a;
+            font-size: 0.85rem;
+        }
+        .user-badge .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a7d5c, #1a9a7a);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .user-badge .logout {
+            background: none;
+            color: #6a8a7a;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .user-badge .logout:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: #1a5a3a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAV ===== -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <span>🧬</span> BioLearn
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#dashboard">Discussions</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#" class="btn-nav" id="signupNavBtn">Sign Up</a></li>
+                <li id="userBadgeContainer" style="display:none;"></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="mainApp">
+        <!-- ===== HERO ===== -->
+        <section id="hero">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Explore the <span class="highlight">Wonder</span> of Biology</h1>
+                        <p>
+                            Dive into the fascinating world of life sciences with interactive
+                            topics, vivid imagery, and a community of curious minds.
+                        </p>
+                        <div class="hero-btns">
+                            <a href="#topics" class="btn-primary">Start Learning →</a>
+                            <a href="#dashboard" class="btn-secondary">Join Discussion</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div>
+                                <div class="num">12+</div>
+                                <div class="label">Topics</div>
+                            </div>
+                            <div>
+                                <div class="num">200+</div>
+                                <div class="label">Images</div>
+                            </div>
+                            <div>
+                                <div class="num">1.2k</div>
+                                <div class="label">Students</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img
+                        src="https://images.unsplash.com/photo-1530023367847-a683933f4172?w=800&h=600&fit=crop&crop=center"
+                        alt="Biology hero"
+                        class="floating"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TOPICS ===== -->
+        <section id="topics">
+            <div class="container">
+                <h2 class="section-title">🔬 Explore Biology Topics</h2>
+                <p class="section-sub">
+                    Click <strong>Explore</strong> to dive into a massive, detailed full-page guide for each topic.
+                </p>
+                <div class="topics-grid" id="topicsGrid">
+                    <!-- injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DASHBOARD / DISCUSSIONS ===== -->
+        <section id="dashboard">
+            <div class="container">
+                <h2 class="section-title">💬 Group Discussions</h2>
+                <p class="section-sub">
+                    Connect with fellow students, ask questions, and share what you've learned.
+                </p>
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h3>📢 Live Feed</h3>
+                        <p class="sub">Recent conversations from the community</p>
+                        <div class="discussion-list" id="discussionList">
+                            <!-- injected by JS -->
+                        </div>
+                        <div class="dash-stats">
+                            <span>💬 <span id="discussionCount">0</span> discussions</span>
+                            <span>👥 <span id="participantCount">0</span> participants</span>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <h3>✏️ Start a Discussion</h3>
+                        <p class="sub">Share your thoughts or ask a biology question</p>
+                        <form class="dash-form" id="discussionForm">
+                            <input type="text" id="discussionTitle" placeholder="Title (e.g. 'Mitosis question')" required />
+                            <textarea id="discussionBody" placeholder="What's on your mind?" required></textarea>
+                            <button type="submit" class="btn-primary">Post Discussion</button>
+                        </form>
+                        <p style="margin-top: 12px; font-size:0.85rem; color:#6a8a7a;">
+                            ⚡ Sign up to post &amp; reply
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop&crop=center"
+                        alt="About BioLearn"
+                        />
+                    </div>
+                    <div class="about-text">
+                        <h2>Built with <span class="highlight">❤️</span> for students</h2>
+                        <p>
+                            BioLearn was born from a simple idea: make biology accessible,
+                            visual, and social. Every topic is paired with stunning imagery
+                            so you can truly <strong>see</strong> the science.
+                        </p>
+                        <p>
+                            Our platform is designed for curious minds — whether you're
+                            preparing for exams or just exploring the natural world.
+                        </p>
+                        <div class="inspire">
+                            <p>
+                                <strong>✨ Inspired by Alima &amp; Samuel</strong><br />
+                                Their passion for teaching and their belief that every student
+                                deserves a beautiful learning experience sparked this project.
+                                This one's for you both. 🙌
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ===== END MAIN APP ===== -->
+
+    <!-- ===== FULL TOPIC PAGE ===== -->
+    <section id="topicPage">
+        <div class="topic-page-header">
+            <div class="container">
+                <h1 id="topicPageTitle"><span></span> <span id="topicPageTitleText"></span></h1>
+                <button class="btn-back" id="backToAppBtn">← Back to Topics</button>
+            </div>
+        </div>
+        <div class="topic-page-content-wrap" id="topicPageContent">
+            <!-- dynamically rendered -->
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <span>🧬</span> BioLearn
+            </div>
+            <div class="copy">
+                &copy; 2026 — made with 💚 for Alima &amp; Samuel
+            </div>
+            <div class="socials">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="GitHub">🐙</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SIGN UP MODAL ===== -->
+    <div class="modal-overlay auth-modal" id="authModal">
+        <div class="modal">
+            <button class="close-modal" id="closeModal">✕</button>
+            <h2 id="authModalTitle">Create Account</h2>
+            <p class="sub" id="authModalSub">Join the BioLearn community</p>
+            <form id="authForm">
+                <input type="text" id="authName" placeholder="Full name" />
+                <input type="email" id="authEmail" placeholder="Email address" required />
+                <input type="password" id="authPassword" placeholder="Password (min 6 chars)" required minlength="6" />
+                <button type="submit" class="btn-primary" id="authSubmitBtn">Sign Up</button>
+            </form>
+            <div class="switch-auth">
+                <span id="authSwitchText">Already have an account?</span>
+                <a id="authSwitchLink">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================================
+        //  DATA — MASSIVE CONTENT FOR ALL TOPICS
+        // ============================================================
+        const topicsData = [{
+            id: 1,
+            icon: '🧫',
+            title: 'Cell Biology',
+            shortDesc: 'Explore the building blocks of life — from organelles to cell division.',
+            img: 'https://images.unsplash.com/photo-1530023367847-a683933f4172?w=600&h=380&fit=crop&crop=center',
+            tag: 'Fundamental',
+            videoLink: 'https://www.youtube.com/results?search_query=cell+biology+explained',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1530023367847-a683933f4172?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'The Cell Theory'
+                }, {
+                    type: 'paragraph',
+                    text: 'The cell theory is a fundamental unifying concept in biology. It states that all living organisms are composed of one or more cells, the cell is the basic unit of life, and all cells arise from pre-existing cells. This theory was developed in the mid-19th century by Matthias Schleiden (botanist), Theodor Schwann (zoologist), and Rudolf Virchow (physician). Their work laid the groundwork for modern cell biology and our understanding of how life functions at the microscopic level.'
+                }, {
+                    type: 'heading',
+                    text: 'Prokaryotic vs Eukaryotic Cells'
+                }, {
+                    type: 'paragraph',
+                    text: 'Cells are broadly classified into two categories: prokaryotic and eukaryotic. Prokaryotic cells lack a membrane-bound nucleus and organelles. They are typically smaller and simpler, represented by bacteria and archaea. Eukaryotic cells, on the other hand, contain a nucleus and various organelles enclosed within membranes. They are found in plants, animals, fungi, and protists, and are generally larger and more complex.'
+                }, {
+                    type: 'list',
+                    items: [
+                        'Prokaryotic: No nucleus, no membrane-bound organelles, circular DNA, ribosomes (70S), binary fission.',
+                        'Eukaryotic: True nucleus, membrane-bound organelles (mitochondria, ER, Golgi), linear DNA, ribosomes (80S), mitosis/meiosis.'
+                    ]
+                }, {
+                    type: 'heading',
+                    text: 'Cell Organelles: The Cellular Machinery'
+                }, {
+                    type: 'paragraph',
+                    text: 'Eukaryotic cells contain a variety of organelles, each with specialized functions. The nucleus houses the cell\'s genetic material (DNA) and controls gene expression and replication. Mitochondria are the powerhouses of the cell, generating ATP via oxidative phosphorylation. The endoplasmic reticulum (ER) is involved in protein and lipid synthesis, while the Golgi apparatus modifies, sorts, and packages proteins for secretion. Ribosomes, which can be free-floating or bound to the rough ER, are the sites of protein synthesis. Lysosomes contain digestive enzymes for intracellular breakdown, and peroxisomes detoxify harmful substances. The cytoskeleton provides structural support and facilitates intracellular transport.'
+                }, {
+                    type: 'heading',
+                    text: 'Cell Membrane & Transport'
+                }, {
+                    type: 'paragraph',
+                    text: 'The cell membrane (plasma membrane) is a phospholipid bilayer embedded with proteins, cholesterol, and carbohydrates. It acts as a selectively permeable barrier, regulating the passage of substances into and out of the cell. Transport can be passive (diffusion, osmosis, facilitated diffusion) or active (requiring ATP, using pumps like the sodium-potassium pump). Endocytosis and exocytosis are active processes that allow the cell to engulf or expel large molecules and particles.'
+                }, {
+                    type: 'heading',
+                    text: 'Cell Division: Mitosis and Meiosis'
+                }, {
+                    type: 'paragraph',
+                    text: 'Cell division is essential for growth, repair, and reproduction. Mitosis is a process of cell division that results in two genetically identical daughter cells. It consists of five phases: interphase (DNA replication), prophase, metaphase, anaphase, and telophase, followed by cytokinesis. Meiosis, on the other hand, is a specialized cell division that occurs in gametes (sex cells), resulting in four genetically diverse haploid cells. It involves two rounds of division (Meiosis I and II) and includes crossing over, which increases genetic variation.'
+                }, {
+                    type: 'heading',
+                    text: 'Cellular Metabolism'
+                }, {
+                    type: 'paragraph',
+                    text: 'Metabolism encompasses all chemical reactions that occur within a cell. Catabolic reactions break down molecules to release energy (e.g., cellular respiration). Anabolic reactions use energy to build complex molecules (e.g., photosynthesis). Cellular respiration occurs in three main stages: glycolysis, the Krebs cycle, and the electron transport chain. It produces ATP, the universal energy currency of the cell. Photosynthesis, performed by plants and algae, converts light energy into chemical energy (glucose) using chloroplasts.'
+                }, {
+                    type: 'heading',
+                    text: 'Cell Signaling and Communication'
+                }, {
+                    type: 'paragraph',
+                    text: 'Cells communicate with each other through signaling pathways. This can be paracrine (local), endocrine (hormonal, distant), or synaptic (neuronal). Signaling involves a ligand binding to a receptor, which triggers a signal transduction cascade that ultimately alters cellular activity. Common pathways include G-protein-coupled receptors, receptor tyrosine kinases, and ion channel receptors. Disruption in cell signaling is a hallmark of many diseases, including cancer and diabetes.'
+                }, {
+                    type: 'heading',
+                    text: 'Cancer: When Cell Division Goes Wrong'
+                }, {
+                    type: 'paragraph',
+                    text: 'Cancer is a disease characterized by uncontrolled cell division. It arises from genetic mutations that activate oncogenes or inactivate tumor suppressor genes. These mutations allow cells to evade apoptosis, stimulate angiogenesis, and metastasize. Understanding the cell cycle and its checkpoints is crucial for developing targeted cancer therapies. Current research focuses on immunotherapy, personalized medicine, and early detection methods.'
+                }]
+            }
+        }, {
+            id: 2,
+            icon: '🧬',
+            title: 'Genetics & Variation',
+            shortDesc: 'Understand DNA, heredity, mutations, and the diversity of traits.',
+            img: 'https://images.unsplash.com/photo-1542301975-cdbf7de3e40d?w=600&h=380&fit=crop&crop=center',
+            tag: 'Core',
+            videoLink: 'https://www.youtube.com/results?search_query=genetics+and+variation',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1542301975-cdbf7de3e40d?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'DNA: The Molecule of Life'
+                }, {
+                    type: 'paragraph',
+                    text: 'Deoxyribonucleic acid (DNA) is the hereditary material in all known living organisms. It is a double helix composed of two strands of nucleotides, each containing a sugar (deoxyribose), a phosphate group, and one of four nitrogenous bases: adenine (A), thymine (T), cytosine (C), and guanine (G). The specific sequence of these bases encodes genetic information. The double helix structure was discovered by James Watson, Francis Crick, and Rosalind Franklin in 1953.'
+                }, {
+                    type: 'heading',
+                    text: 'Genes and Alleles'
+                }, {
+                    type: 'paragraph',
+                    text: 'A gene is a specific segment of DNA that contains the instructions for making a protein or RNA molecule. Genes are located on chromosomes. Alternative forms of the same gene are called alleles. Alleles can be dominant (expressed in the phenotype) or recessive (masked by dominant alleles). The combination of alleles an individual possesses is their genotype, while their observable characteristics are their phenotype.'
+                }, {
+                    type: 'heading',
+                    text: 'Mendelian Genetics'
+                }, {
+                    type: 'paragraph',
+                    text: 'Gregor Mendel, often called the father of genetics, conducted experiments on pea plants in the 19th century. He formulated two key laws: the Law of Segregation (each individual has two alleles for each trait, which segregate during gamete formation) and the Law of Independent Assortment (alleles for different traits are distributed to gametes independently). These principles explain patterns of inheritance in sexually reproducing organisms.'
+                }, {
+                    type: 'heading',
+                    text: 'Non-Mendelian Inheritance'
+                }, {
+                    type: 'paragraph',
+                    text: 'Some inheritance patterns do not follow Mendel\'s simple rules. Examples include incomplete dominance (heterozygote shows intermediate phenotype), co-dominance (both alleles expressed), multiple alleles (more than two alleles for a trait, e.g., blood type), and epistasis (one gene masks the effect of another). Polygenic traits, such as height and skin color, are controlled by multiple genes.'
+                }, {
+                    type: 'heading',
+                    text: 'Mutations and Genetic Variation'
+                }, {
+                    type: 'paragraph',
+                    text: 'Mutations are changes in the DNA sequence. They can be point mutations (single base substitution) or chromosomal mutations (deletions, duplications, inversions, translocations). Mutations are the ultimate source of genetic variation. While many are neutral or harmful, some provide beneficial traits that can drive evolution through natural selection. Genetic variation is also generated through independent assortment and crossing-over during meiosis.'
+                }, {
+                    type: 'heading',
+                    text: 'Genetic Disorders'
+                }, {
+                    type: 'paragraph',
+                    text: 'Genetic disorders are caused by abnormalities in an individual\'s genome. They can be inherited (e.g., cystic fibrosis, sickle cell anemia, Huntington\'s disease) or caused by new mutations. Down syndrome is caused by an extra copy of chromosome 21 (trisomy 21). Advances in genetic testing, including amniocentesis and chorionic villus sampling, allow for prenatal diagnosis. Gene therapy holds promise for treating some genetic disorders in the future.'
+                }, {
+                    type: 'heading',
+                    text: 'DNA Technology and Biotechnology'
+                }, {
+                    type: 'paragraph',
+                    text: 'Modern biotechnology uses DNA technology for various applications. Polymerase Chain Reaction (PCR) amplifies specific DNA sequences, making them easier to study. Gel electrophoresis separates DNA fragments by size. DNA sequencing determines the exact order of nucleotides in a DNA molecule. These techniques have revolutionized medicine, agriculture, and forensic science, enabling cloning, genetic modification of crops, and the development of personalized medicine.'
+                }]
+            }
+        }, {
+            id: 3,
+            icon: '🌿',
+            title: 'Evolution & Natural Selection',
+            shortDesc: 'Trace the story of life on Earth — adaptation, natural selection, and speciation.',
+            img: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=600&h=380&fit=crop&crop=center',
+            tag: 'Classic',
+            videoLink: 'https://www.youtube.com/results?search_query=evolution+natural+selection',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'Darwin\'s Theory of Evolution'
+                }, {
+                    type: 'paragraph',
+                    text: 'Charles Darwin’s theory of evolution by natural selection is one of the most significant scientific theories in history. In his seminal work, "On the Origin of Species" (1859), he proposed that species evolve over time through a process of natural selection. Individuals with traits better suited to their environment are more likely to survive and reproduce, passing those advantageous traits to their offspring. Over generations, this leads to gradual changes in the population, eventually resulting in the emergence of new species.'
+                }, {
+                    type: 'heading',
+                    text: 'Evidence for Evolution'
+                }, {
+                    type: 'paragraph',
+                    text: 'The evidence for evolution is vast and comes from multiple scientific disciplines. The fossil record documents the history of life on Earth and shows transitional forms that link different groups of organisms. Comparative anatomy reveals structural homologies (such as the pentadactyl limb in vertebrates), indicating common ancestry. Embryological similarities across species further support shared ancestry. Molecular biology, including DNA sequencing and protein comparisons, provides powerful evidence of evolutionary relationships, corroborating the tree of life.'
+                }, {
+                    type: 'heading',
+                    text: 'Mechanisms of Evolution'
+                }, {
+                    type: 'paragraph',
+                    text: 'Evolution occurs through several mechanisms that change allele frequencies in populations over time. These include mutation (introducing new alleles), gene flow (migration of alleles between populations), genetic drift (random changes in allele frequencies, especially in small populations), and natural selection (differential survival and reproduction). Natural selection can be directional (shifting toward one extreme), stabilizing (favoring intermediate traits), or disruptive (favoring both extremes).'
+                }, {
+                    type: 'heading',
+                    text: 'Speciation'
+                }, {
+                    type: 'paragraph',
+                    text: 'Speciation is the process by which new species arise. It usually occurs when populations become reproductively isolated from each other. Allopatric speciation occurs when geographic barriers (like mountains or rivers) separate populations, leading to divergence through independent evolution. Sympatric speciation occurs within the same geographic area, often due to polyploidy or habitat differentiation. Adaptive radiation, a type of allopatric speciation, results in rapid diversification of species into a variety of ecological niches.'
+                }, {
+                    type: 'heading',
+                    text: 'Human Evolution'
+                }, {
+                    type: 'paragraph',
+                    text: 'Human evolution is the evolutionary process that led to the emergence of Homo sapiens as a distinct species. It is characterized by several key developments, including bipedalism, increased brain size, and the use of tools. Fossil evidence traces this lineage through species such as Australopithecus, Homo habilis, Homo erectus, and eventually Homo sapiens. Genetic studies, particularly mitochondrial DNA and Y-chromosome analyses, have provided insights into human migration patterns and population history, tracing our origins to Africa.'
+                }]
+            }
+        }, {
+            id: 4,
+            icon: '🌍',
+            title: 'Ecology & Pollution',
+            shortDesc: 'Discover how organisms interact with each other and their environment, and the impact of pollution.',
+            img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=380&fit=crop&crop=center',
+            tag: 'Environment',
+            videoLink: 'https://www.youtube.com/results?search_query=ecology+and+pollution',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'Levels of Ecological Organization'
+                }, {
+                    type: 'paragraph',
+                    text: 'Ecology is the study of the interactions between organisms and their environment. Ecological studies are organized at several levels: organism (individual), population (individuals of the same species), community (all populations in an area), ecosystem (community plus abiotic factors), biome (large regional ecosystems characterized by climate and vegetation), and biosphere (the global sum of all ecosystems). Understanding these levels helps ecologists study energy flow, nutrient cycling, and population dynamics.'
+                }, {
+                    type: 'heading',
+                    text: 'Energy Flow in Ecosystems'
+                }, {
+                    type: 'paragraph',
+                    text: 'Energy flows through ecosystems in one direction, from the sun to producers (autotrophs) and then to consumers (heterotrophs). Food chains and webs illustrate this flow of energy. Trophic levels describe an organism\'s position in the food web (primary producers, primary consumers, secondary consumers, tertiary consumers). Energy transfer between trophic levels is inefficient, with typically only about 10% of energy being passed on to the next level; the rest is lost as heat. This explains why food chains are usually limited to 4 or 5 trophic levels.'
+                }, {
+                    type: 'heading',
+                    text: 'Biogeochemical Cycles'
+                }, {
+                    type: 'paragraph',
+                    text: 'Unlike energy, matter is recycled within ecosystems through biogeochemical cycles. The water cycle involves evaporation, condensation, precipitation, and runoff. The carbon cycle involves photosynthesis, respiration, decomposition, and combustion. The nitrogen cycle includes nitrogen fixation, nitrification, assimilation, ammonification, and denitrification. The phosphorus cycle is relatively simple, as phosphorus does not have a significant gaseous phase. Disruption of these cycles by human activities (such as burning fossil fuels and using fertilizers) contributes to environmental problems like climate change and eutrophication.'
+                }, {
+                    type: 'heading',
+                    text: 'Population Ecology'
+                }, {
+                    type: 'paragraph',
+                    text: 'Population ecology studies how populations of organisms change over time and space. Key concepts include population size, density, dispersion (clumped, uniform, random), and growth models (exponential and logistic). Carrying capacity is the maximum population size that an environment can sustain indefinitely. Factors that limit population growth include density-dependent factors (predation, competition, disease) and density-independent factors (natural disasters, climate).'
+                }, {
+                    type: 'heading',
+                    text: 'Pollution and Environmental Degradation'
+                }, {
+                    type: 'paragraph',
+                    text: 'Pollution is the introduction of contaminants into the environment that cause instability, disorder, harm, or discomfort. Air pollution (from industries, vehicles) contributes to respiratory diseases and acid rain. Water pollution (from agricultural runoff, industrial waste) leads to eutrophication and contaminates drinking water. Soil pollution (from pesticides, heavy metals) reduces soil fertility and enters the food chain. Plastic pollution, particularly in the oceans, poses a severe threat to marine life. Climate change, driven by greenhouse gas emissions, is perhaps the most pressing environmental issue of our time, leading to global warming, rising sea levels, and increased frequency of extreme weather events.'
+                }, {
+                    type: 'heading',
+                    text: 'Conservation and Sustainability'
+                }, {
+                    type: 'paragraph',
+                    text: 'Conservation biology aims to protect biodiversity and restore habitats. Biodiversity is essential for ecosystem resilience and provides valuable resources for human society. Conservation strategies include establishing protected areas (national parks, reserves), implementing sustainable resource management, restoration ecology, and ex-situ conservation (seed banks, zoos, botanical gardens). Sustainability involves meeting our present needs without compromising the ability of future generations to meet their own needs, encompassing environmental, social, and economic dimensions.'
+                }]
+            }
+        }, {
+            id: 5,
+            icon: '🔬',
+            title: 'Classification of Living Things',
+            shortDesc: 'Taxonomy, five kingdoms, binomial nomenclature, and the diversity of life.',
+            img: 'https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=600&h=380&fit=crop&crop=center',
+            tag: 'Taxonomy',
+            videoLink: 'https://www.youtube.com/results?search_query=classification+biology',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'What is Taxonomy?'
+                }, {
+                    type: 'paragraph',
+                    text: 'Taxonomy is the science of naming, defining, and classifying organisms. It organizes the immense diversity of life into hierarchical categories that reflect evolutionary relationships. The modern taxonomic system was largely developed by Carl Linnaeus in the 18th century, who introduced binomial nomenclature – the two-word naming system (genus and species) that is universally used today. For example, humans are classified as Homo sapiens.'
+                }, {
+                    type: 'heading',
+                    text: 'The Hierarchical System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The taxonomic hierarchy from broad to specific includes: Domain, Kingdom, Phylum, Class, Order, Family, Genus, and Species. (A common mnemonic is "Dear King Philip Came Over For Good Soup"). Each rank becomes progressively more specific. The three-domain system, introduced by Carl Woese in 1990, groups organisms based on differences in ribosomal RNA. The domains are Bacteria, Archaea, and Eukarya. The eukaryotes are further divided into kingdoms: Protista, Fungi, Plantae, and Animalia.'
+                }, {
+                    type: 'heading',
+                    text: 'The Five Kingdoms'
+                }, {
+                    type: 'paragraph',
+                    text: 'The traditional five-kingdom classification (Monera, Protista, Fungi, Plantae, Animalia) was widely used for many years. Monera (now split into Bacteria and Archaea) includes prokaryotic organisms. Protista consists of mostly unicellular eukaryotes that are not classified as plants, animals, or fungi. Fungi are eukaryotic, heterotrophic organisms that absorb nutrients externally. Plantae are autotrophic, multicellular eukaryotes that perform photosynthesis. Animalia are multicellular, heterotrophic organisms that typically ingest their food and have nervous systems.'
+                }, {
+                    type: 'heading',
+                    text: 'Phylogeny and Cladistics'
+                }, {
+                    type: 'paragraph',
+                    text: 'Phylogeny is the evolutionary history of a species or group of related species. Cladistics is a method of classification that groups organisms based on shared derived characteristics (synapomorphies). A cladogram is a branching diagram that depicts the evolutionary relationships among organisms. Cladistics emphasizes the importance of monophyletic groups (clades) – groups that include an ancestor and all of its descendants. Modern taxonomy increasingly relies on molecular data (DNA and RNA sequences) to reconstruct phylogenies.'
+                }, {
+                    type: 'heading',
+                    text: 'Viruses: A Special Case'
+                }, {
+                    type: 'paragraph',
+                    text: 'Viruses are infectious agents that consist of genetic material (DNA or RNA) enclosed in a protein coat (capsid). They are not considered living because they cannot reproduce independently; they must infect a host cell and hijack its machinery to replicate. This lack of cellular structure places them outside the domain-based classification system. However, they are studied in biology due to their significant impact on health and evolution. Virus classification is based on their type of nucleic acid, shape, and host range.'
+                }]
+            }
+        }, {
+            id: 6,
+            icon: '🦠',
+            title: 'Diversity of Organisms',
+            shortDesc: 'A closer look at key organisms: bacteria, protists, fungi, plants, and animals.',
+            img: 'https://images.unsplash.com/photo-1530023367847-a683933f4172?w=600&h=380&fit=crop&crop=center',
+            tag: 'Organisms',
+            videoLink: 'https://www.youtube.com/results?search_query=diversity+of+life+biology',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1530023367847-a683933f4172?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'Introduction to Organismal Diversity'
+                }, {
+                    type: 'paragraph',
+                    text: 'Life on Earth is incredibly diverse, ranging from microscopic bacteria to towering trees and complex animals. This diversity is a result of billions of years of evolution, which has produced an estimated 8.7 million species, though only a fraction have been described. Studying organismal diversity helps us understand evolutionary relationships, ecological interactions, and the unique adaptations that allow organisms to thrive in different environments.'
+                }, {
+                    type: 'heading',
+                    text: 'Protists: The Unicellular Eukaryotes'
+                }, {
+                    type: 'paragraph',
+                    text: 'Protists are a diverse group of mostly unicellular eukaryotic organisms. They are classified together primarily because they do not fit into the other eukaryotic kingdoms. They exhibit a wide variety of nutritional modes (autotrophic, heterotrophic, mixotrophic) and life cycles. Key representatives include:'
+                }, {
+                    type: 'list',
+                    items: [
+                        'Amoeba: Moves using pseudopodia (false feet) and feeds by phagocytosis.',
+                        'Paramecium: Ciliated protist with a macronucleus and contractile vacuoles for osmoregulation.',
+                        'Euglena: Photosynthetic flagellate with an eyespot for phototaxis, capable of mixotrophic nutrition.'
+                    ]
+                }, {
+                    type: 'heading',
+                    text: 'Fungi: The Decomposers'
+                }, {
+                    type: 'paragraph',
+                    text: 'Fungi are eukaryotic, heterotrophic organisms that absorb nutrients externally. They play a crucial role in ecosystems as decomposers, breaking down organic matter and recycling nutrients. Fungi can be unicellular (yeast) or multicellular (moulds, mushrooms). The body of multicellular fungi is composed of hyphae, which form a mycelium. Rhizopus is a common mould found on bread, reproducing by sporulation (asexual) and conjugation (sexual).'
+                }, {
+                    type: 'heading',
+                    text: 'Plants: The Photosynthetic Producers'
+                }, {
+                    type: 'paragraph',
+                    text: 'Plants are multicellular, autotrophic eukaryotes that perform photosynthesis using chloroplasts. They have cell walls made of cellulose. The plant kingdom includes a wide range of organisms, from simple non-vascular plants to complex flowering plants. Spirogyra is a filamentous green alga with spirally arranged chloroplasts. Moss is a non-vascular plant that lacks true roots, stems, and leaves, and reproduces by spores. Higher plants (gymnosperms and angiosperms) have vascular tissue and seeds.'
+                }, {
+                    type: 'heading',
+                    text: 'Animals: The Heterotrophic Consumers'
+                }, {
+                    type: 'paragraph',
+                    text: 'Animals are multicellular, heterotrophic organisms that typically ingest their food. They are characterized by having nervous systems and muscle tissue (except sponges). The animal kingdom is divided into invertebrates (no backbone) and vertebrates (backbone). Representative vertebrates include:'
+                }, {
+                    type: 'list',
+                    items: [
+                        'Toad: An amphibian with moist skin, laying eggs in water, undergoing metamorphosis.',
+                        'Hen: A bird with feathers, wings, and a hard-shelled egg, capable of flight (or domesticated).',
+                        'Tilapia: A fish with gills for respiration and fins for movement, living in freshwater or brackish water.'
+                    ]
+                }]
+            }
+        }, {
+            id: 7,
+            icon: '🔬',
+            title: 'Microscopy',
+            shortDesc: 'The tools that reveal the hidden world — from light microscopes to electron microscopes.',
+            img: 'https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=600&h=380&fit=crop&crop=center',
+            tag: 'Technique',
+            videoLink: 'https://www.youtube.com/results?search_query=microscopy+biology',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'The History of Microscopy'
+                }, {
+                    type: 'paragraph',
+                    text: 'The invention of the microscope opened up a whole new world to scientists. Robert Hooke (1635-1703) was the first to observe cells in cork tissue using a simple microscope. Antonie van Leeuwenhoek (1632-1723) was the first to observe living microorganisms, such as bacteria and protozoa, using a single-lens microscope that he had perfected. These early observations laid the groundwork for the cell theory and the field of microbiology.'
+                }, {
+                    type: 'heading',
+                    text: 'Light Microscopy'
+                }, {
+                    type: 'paragraph',
+                    text: 'Light microscopes use visible light and lenses to magnify specimens. They are essential tools for studying cells, tissues, and small organisms. The total magnification is the product of the objective lens and eyepiece lens magnifications. Brightfield microscopy is the standard technique where the specimen appears dark against a bright background. Other types include darkfield (specimen bright against dark background), phase contrast (enhances contrast in unstained specimens), and fluorescence (uses fluorophores to label specific structures).'
+                }, {
+                    type: 'heading',
+                    text: 'Electron Microscopy'
+                }, {
+                    type: 'paragraph',
+                    text: 'Electron microscopes use a beam of electrons instead of light to create an image of the specimen. Because electrons have a much shorter wavelength than visible light, electron microscopes can achieve much higher resolution and magnification (up to 10,000,000×). There are two main types: Transmission Electron Microscopy (TEM), which passes electrons through a thin slice of the specimen to reveal internal structures, and Scanning Electron Microscopy (SEM), which scans the surface of the specimen to create detailed 3D images. Electron microscopy is crucial for studying the ultrastructure of cells and viruses.'
+                }, {
+                    type: 'heading',
+                    text: 'Staining and Preparation Techniques'
+                }, {
+                    type: 'paragraph',
+                    text: 'Staining is used to enhance contrast and highlight specific structures within a specimen. Simple stains use one dye (e.g., methylene blue), while differential stains distinguish between different types of cells or structures. The Gram stain is a widely used differential stain that separates bacteria into Gram-positive and Gram-negative groups based on cell wall composition. Other staining techniques include acid-fast staining and immunohistochemistry, which uses antibodies to label specific proteins.'
+                }, {
+                    type: 'heading',
+                    text: 'Applications of Microscopy'
+                }, {
+                    type: 'paragraph',
+                    text: 'Microscopy has countless applications across biology and medicine. It is essential for clinical diagnostics (identifying pathogens, cancer cells), forensic science, materials science, and nanotechnology. In research, microscopy is used to study cellular processes, track protein localization, and visualize interactions within cells. Advances in microscopy, such as super-resolution microscopy, continue to push the boundaries of what we can observe, allowing us to see molecules at near-atomic resolution.'
+                }]
+            }
+        }, {
+            id: 8,
+            icon: '🧪',
+            title: 'Health & Diseases',
+            shortDesc: 'Understanding pathogens, immunity, and how to prevent and treat diseases.',
+            img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=380&fit=crop&crop=center',
+            tag: 'Medicine',
+            videoLink: 'https://www.youtube.com/results?search_query=health+diseases+biology',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'What is Health?'
+                }, {
+                    type: 'paragraph',
+                    text: 'Health is a state of complete physical, mental, and social well-being, and not merely the absence of disease or infirmity (WHO definition). Maintaining good health involves a combination of factors, including a balanced diet, regular exercise, adequate sleep, stress management, and avoiding harmful behaviors such as smoking or excessive alcohol consumption. Good hygiene practices are essential for preventing infectious diseases.'
+                }, {
+                    type: 'heading',
+                    text: 'Infectious Diseases and Pathogens'
+                }, {
+                    type: 'paragraph',
+                    text: 'Infectious diseases are caused by pathogenic microorganisms and viruses. Pathogens can be bacteria (e.g., Streptococcus, Salmonella), viruses (e.g., Influenza, HIV), fungi (e.g., Candida, Aspergillus), or parasites (e.g., Plasmodium, Trypanosoma). They can be transmitted through direct contact, airborne particles, contaminated food or water, or insect vectors. Understanding the mode of transmission is crucial for implementing effective prevention and control measures.'
+                }, {
+                    type: 'heading',
+                    text: 'The Immune System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The immune system is the body\'s defense mechanism against pathogens and foreign substances. It consists of two main branches: the innate immune system (non-specific, immediate response) and the adaptive immune system (specific, memory-based response). Innate defenses include physical barriers (skin, mucous membranes), chemical barriers (enzymes, stomach acid), and immune cells (phagocytes, natural killer cells). Adaptive immunity involves B cells (which produce antibodies) and T cells (which target infected cells). Vaccination stimulates adaptive immunity, providing memory for future encounters with the pathogen.'
+                }, {
+                    type: 'heading',
+                    text: 'Non-Communicable Diseases (NCDs)'
+                }, {
+                    type: 'paragraph',
+                    text: 'Non-communicable diseases are not caused by infectious agents and cannot be transmitted from person to person. They are often chronic and long-lasting, representing a major global health burden. Common NCDs include cardiovascular diseases (heart disease, stroke), cancer, chronic respiratory diseases (asthma, COPD), and diabetes. Risk factors for NCDs include genetic predisposition, lifestyle choices (diet, physical activity, tobacco use), and environmental factors.'
+                }, {
+                    type: 'heading',
+                    text: 'Lifestyle, Nutrition, and Disease Prevention'
+                }, {
+                    type: 'paragraph',
+                    text: 'A healthy lifestyle is a cornerstone of disease prevention. A balanced diet rich in fruits, vegetables, whole grains, and lean proteins provides essential nutrients and reduces the risk of obesity, diabetes, and heart disease. Regular physical activity strengthens the cardiovascular system, improves mental health, and helps maintain a healthy weight. Avoiding tobacco and limiting alcohol consumption significantly reduces the risk of cancer and liver disease. Routine health screenings and check-ups can help detect diseases early when they are most treatable.'
+                }, {
+                    type: 'heading',
+                    text: 'Epidemiology: Tracking Diseases'
+                }, {
+                    type: 'paragraph',
+                    text: 'Epidemiology is the study of the distribution and determinants of health and disease in populations. It involves tracking the incidence, prevalence, and spread of diseases to inform public health interventions. During outbreaks, epidemiologists use contact tracing, genomic sequencing, and modeling to understand transmission dynamics and develop effective control strategies. The field has been instrumental in controlling infectious diseases like HIV/AIDS, Ebola, and COVID-19.'
+                }]
+            }
+        }, {
+            id: 9,
+            icon: '❤️',
+            title: 'Human Anatomy & Physiology',
+            shortDesc: 'A journey through the systems that keep us alive — from heart to brain.',
+            img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=380&fit=crop&crop=center',
+            tag: 'Body',
+            videoLink: 'https://www.youtube.com/results?search_query=human+anatomy+physiology',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'Introduction to Human Anatomy and Physiology'
+                }, {
+                    type: 'paragraph',
+                    text: 'Human anatomy is the study of the structure of the human body, while physiology is the study of how those structures function. The human body is organized into several levels: cells, tissues, organs, organ systems, and the whole organism. The 11 major organ systems work together to maintain homeostasis, a stable internal environment necessary for health and survival.'
+                }, {
+                    type: 'heading',
+                    text: 'The Digestive System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The digestive system breaks down food into absorbable nutrients, providing the body with energy and building blocks. It consists of the alimentary canal (mouth, pharynx, esophagus, stomach, small intestine, large intestine, rectum, anus) and accessory organs (salivary glands, liver, gallbladder, pancreas). Digestion involves mechanical processing (chewing, churning) and chemical digestion (enzymatic breakdown). Nutrients are absorbed primarily in the small intestine, while the large intestine absorbs water and electrolytes.'
+                }, {
+                    type: 'heading',
+                    text: 'The Respiratory System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The respiratory system provides the body with oxygen and removes carbon dioxide. It includes the nasal cavity, pharynx, larynx, trachea, bronchi, bronchioles, and lungs (containing alveoli). Gas exchange occurs across the thin walls of the alveoli, where oxygen diffuses into the blood and carbon dioxide diffuses out. The process is driven by ventilation (breathing), which involves the diaphragm and intercostal muscles creating pressure changes in the thoracic cavity.'
+                }, {
+                    type: 'heading',
+                    text: 'The Circulatory System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The circulatory system transports oxygen, nutrients, hormones, and waste products throughout the body. It consists of the heart (pump), blood vessels (arteries, veins, capillaries), and blood (fluid). The heart has four chambers: two atria and two ventricles. The pulmonary circuit carries blood to and from the lungs for gas exchange, while the systemic circuit carries blood to and from the rest of the body. Blood contains red blood cells (oxygen transport), white blood cells (immunity), platelets (clotting), and plasma (liquid medium).'
+                }, {
+                    type: 'heading',
+                    text: 'The Nervous System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The nervous system is the body\'s control and communication network. It consists of the central nervous system (brain and spinal cord) and the peripheral nervous system (nerves and ganglia). Neurons are the functional units, transmitting electrical signals through axons and synapses. The brain is the center of consciousness, thought, memory, and emotion. The spinal cord relays signals between the brain and the body and coordinates reflexes. The nervous system regulates almost all bodily activities.'
+                }, {
+                    type: 'heading',
+                    text: 'The Endocrine System'
+                }, {
+                    type: 'paragraph',
+                    text: 'The endocrine system consists of glands that secrete hormones directly into the bloodstream to regulate various bodily functions. Major endocrine glands include the pituitary, thyroid, parathyroid, adrenal, and pineal glands, as well as the pancreas and gonads (ovaries and testes). Hormones regulate growth, metabolism, reproduction, and stress responses. The endocrine system works in close coordination with the nervous system to maintain homeostasis, often through negative feedback loops.'
+                }, {
+                    type: 'heading',
+                    text: 'Other Systems'
+                }, {
+                    type: 'paragraph',
+                    text: 'Other vital organ systems include:'
+                }, {
+                    type: 'list',
+                    items: [
+                        'Musculoskeletal System: Bones (skeleton) and muscles. Provides support, protection, movement, and blood cell production.',
+                        'Excretory System: Kidneys, ureters, bladder, urethra. Filters waste products from the blood and regulates water and electrolyte balance.',
+                        'Reproductive System: Male (testes, prostate) and female (ovaries, uterus) organs. Responsible for producing gametes and facilitating reproduction.',
+                        'Integumentary System: Skin, hair, nails. Protects the body, regulates temperature, and provides sensory input.'
+                    ]
+                }]
+            }
+        }, {
+            id: 10,
+            icon: '🧑‍🔬',
+            title: 'Scientists in Biology',
+            shortDesc: 'The brilliant minds who shaped our understanding of life — Darwin, Mendel, Pasteur, and more.',
+            img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=380&fit=crop&crop=center',
+            tag: 'History',
+            videoLink: 'https://www.youtube.com/results?search_query=famous+biologists',
+            fullContent: {
+                heroImage: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&h=600&fit=crop&crop=center',
+                sections: [{
+                    type: 'heading',
+                    text: 'Aristotle: The Father of Biology'
+                }, {
+                    type: 'paragraph',
+                    text: 'Aristotle (384-322 BC) was a Greek philosopher and scientist who made significant contributions to biology. He studied marine animals, classified organisms based on their characteristics, and proposed the concept of the "great chain of being," a hierarchical structure of life. His observations and writings laid the foundation for the study of zoology and natural history, and his influence persisted for centuries.'
+                }, {
+                    type: 'heading',
+                    text: 'Andreas Vesalius: Anatomy'
+                }, {
+                    type: 'paragraph',
+                    text: 'Andreas Vesalius (1514-1564) was a Flemish anatomist whose work "De humani corporis fabrica" (On the Fabric of the Human Body) revolutionized the study of anatomy. He emphasized dissection and direct observation, challenging the long-held authority of Galen. His detailed illustrations and accurate descriptions of the human body set a new standard for medical education and research.'
+                }, {
+                    type: 'heading',
+                    text: 'William Harvey: Blood Circulation'
+                }, {
+                    type: 'paragraph',
+                    text: 'William Harvey (1578-1657) was an English physician who discovered the circulation of blood. He demonstrated that the heart pumps blood in a closed loop, contradicting the earlier theory that blood ebbed and flowed. His work, "Exercitatio Anatomica de Motu Cordis et Sanguinis in Animalibus" (1628), provided a mechanistic explanation for blood flow, which became a cornerstone of modern physiology.'
+                }, {
+                    type: 'heading',
+                    text: 'Robert Hooke & Antonie van Leeuwenhoek: Microscopy'
+                }, {
+                    type: 'paragraph',
+                    text: 'Robert Hooke (1635-1703) and Antonie van Leeuwenhoek (1632-1723) were pioneers in microscopy. Hooke improved the compound microscope and observed "cells" in cork, coining the term. Van Leeuwenhoek developed high-quality single-lens microscopes and was the first to observe bacteria, protozoa, and other microorganisms, opening up the field of microbiology.'
+                }, {
+                    type: 'heading',
+                    text: 'Carl Linnaeus: Taxonomy'
+                }, {
+                    type: 'paragraph',
+                    text: 'Carl Linnaeus (1707-1778) was a Swedish botanist who developed the modern system of classification and nomenclature. His work "Systema Naturae" established the binomial nomenclature system and a hierarchical classification that is still used today. He is considered the father of taxonomy, and his system revolutionized the organization and communication of biological information.'
+                }, {
+                    type: 'heading',
+                    text: 'Charles Darwin: Evolution'
+                }, {
+                    type: 'paragraph',
+                    text: 'Charles Darwin (1809-1882) is one of the most influential biologists in history. His theory of evolution by natural selection, presented in "On the Origin of Species" (1859), provided a compelling explanation for the diversity of life and the adaptation of organisms to their environments. Darwin\'s ideas transformed biology and have had a profound impact on our understanding of the natural world and our place in it.'
+                }, {
+                    type: 'heading',
+                    text: 'Gregor Mendel: Genetics'
+                }, {
+                    type: 'paragraph',
+                    text: 'Gregor Mendel (1822-1884) was an Augustinian monk and scientist whose experiments on pea plants laid the foundation for genetics. He discovered the basic laws of inheritance, including the principles of segregation and independent assortment. Though his work was largely ignored during his lifetime, it was rediscovered at the turn of the 20th century and became the basis for modern genetics. He is often called the father of genetics.'
+                }, {
+                    type: 'heading',
+                    text: 'Louis Pasteur: Germ Theory'
+                }, {
+                    type: 'paragraph',
+                    text: 'Louis Pasteur (1822-1895) was a French chemist and microbiologist whose discoveries revolutionized medicine and biology. He disproved spontaneous generation, developed pasteurization to prevent spoilage, and created vaccines for rabies and anthrax. He was a pioneer of the germ theory of disease, which established that many diseases are caused by microorganisms, leading to improved sanitation and the development of antibiotics.'
+                }, {
+                    type: 'heading',
+                    text: 'Watson, Crick, Franklin: DNA Structure'
+                }, {
+                    type: 'paragraph',
+                    text: 'James Watson (1928-) and Francis Crick (1916-2004) are famous for discovering the double helix structure of DNA in 1953, a breakthrough that was heavily reliant on the X-ray diffraction images generated by Rosalind Franklin (1920-1958). Franklin\'s work, "Photo 51," provided critical evidence for the helical structure. This discovery unlocked the molecular basis of heredity and launched the field of molecular biology.'
+                }]
+            }
+        }];
+
+        // discussion store (in memory)
+        let discussions = [
+            { id: 1, title: '🧬 How does CRISPR work?', body: 'I\'m trying to understand the mechanism behind CRISPR-Cas9. Anyone have a simple explanation?', author: 'Alex R.',
+                time: '2h ago', replies: 4 },
+            { id: 2, title: '🌱 Photosynthesis question', body: 'Why do plants appear green even though they absorb red and blue light?', author: 'Maya T.',
+                time: '5h ago', replies: 7 },
+            { id: 3, title: '🧫 Best way to memorize organelles?', body: 'I\'m struggling to remember all the organelles and their functions. Any mnemonic devices?',
+                author: 'Jordan K.', time: '1d ago', replies: 12 },
+        ];
+
+        // auth state
+        let currentUser = null;
+        let discussionIdCounter = 4;
+
+        // ============================================================
+        //  DOM REFS
+        // ============================================================
+        const mainApp = document.getElementById('mainApp');
+        const topicPage = document.getElementById('topicPage');
+        const topicsGrid = document.getElementById('topicsGrid');
+        const discussionList = document.getElementById('discussionList');
+        const discussionForm = document.getElementById('discussionForm');
+        const discussionTitle = document.getElementById('discussionTitle');
+        const discussionBody = document.getElementById('discussionBody');
+        const discussionCount = document.getElementById('discussionCount');
+        const participantCount = document.getElementById('participantCount');
+
+        const authModal = document.getElementById('authModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const signupNavBtn = document.getElementById('signupNavBtn');
+        const authForm = document.getElementById('authForm');
+        const authName = document.getElementById('authName');
+        const authEmail = document.getElementById('authEmail');
+        const authPassword = document.getElementById('authPassword');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const authModalTitle = document.getElementById('authModalTitle');
+        const authModalSub = document.getElementById('authModalSub');
+        const authSwitchText = document.getElementById('authSwitchText');
+        const authSwitchLink = document.getElementById('authSwitchLink');
+        const userBadgeContainer = document.getElementById('userBadgeContainer');
+
+        const topicPageTitleText = document.getElementById('topicPageTitleText');
+        const topicPageIcon = document.querySelector('#topicPageTitle span');
+        const topicPageContent = document.getElementById('topicPageContent');
+        const backToAppBtn = document.getElementById('backToAppBtn');
+
+        const toast = document.getElementById('toast');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        let isLoginMode = false;
+
+        // ============================================================
+        //  RENDER TOPICS
+        // ============================================================
+        function renderTopics() {
+            topicsGrid.innerHTML = topicsData.map(t => `
+                <div class="topic-card" data-id="${t.id}">
+                    <img class="topic-img" src="${t.img}" alt="${t.title}" loading="lazy" />
+                    <h3><span class="topic-icon">${t.icon}</span> ${t.title}</h3>
+                    <p>${t.shortDesc}</p>
+                    <span class="tag">${t.tag}</span>
+                    <div class="video-link-wrap">
+                        <a href="${t.videoLink}" target="_blank" rel="noopener noreferrer" class="btn-video">
+                            ▶️ Watch on YouTube
+                        </a>
+                        <button class="btn-explore" data-id="${t.id}">📖 Explore</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        //  RENDER FULL TOPIC PAGE
+        // ============================================================
+        function renderTopicPage(topicId) {
+            const topic = topicsData.find(t => t.id === topicId);
+            if (!topic) return;
+
+            // Switch view
+            mainApp.style.display = 'none';
+            topicPage.style.display = 'block';
+            window.scrollTo(0, 0);
+
+            // Set header
+            topicPageIcon.textContent = topic.icon;
+            topicPageTitleText.textContent = topic.title;
+
+            // Build content
+            let html = '';
+
+            // Hero Image
+            if (topic.fullContent.heroImage) {
+                html += `<img class="hero-img" src="${topic.fullContent.heroImage}" alt="${topic.title}" />`;
+            }
+
+            // Table of Contents
+            const tocItems = topic.fullContent.sections
+                .filter(s => s.type === 'heading')
+                .map(s => s.text);
+            if (tocItems.length > 0) {
+                html += `<div class="toc"><h4>📖 Table of Contents</h4><ul>`;
+                tocItems.forEach(item => {
+                    const slug = item.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                    html += `<li><a href="#section-${slug}">${item}</a></li>`;
+                });
+                html += `</ul></div>`;
+            }
+
+            // Sections
+            topic.fullContent.sections.forEach((section, index) => {
+                if (section.type === 'heading') {
+                    const slug = section.text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                    html += `<h2 id="section-${slug}">${section.text}</h2>`;
+                } else if (section.type === 'paragraph') {
+                    html += `<p>${section.text}</p>`;
+                } else if (section.type === 'list') {
+                    html += `<ul>`;
+                    section.items.forEach(item => {
+                        html += `<li>${item}</li>`;
+                    });
+                    html += `</ul>`;
+                } else if (section.type === 'image') {
+                    html += `<img class="inline-img" src="${section.src}" alt="${section.caption || ''}" />`;
+                    if (section.caption) {
+                        html += `<div class="img-caption">${section.caption}</div>`;
+                    }
+                } else if (section.type === 'video') {
+                    html += `<div class="video-wrap"><iframe src="${section.url}" allowfullscreen></iframe></div>`;
+                }
+            });
+
+            topicPageContent.innerHTML = html;
+        }
+
+        // ============================================================
+        //  RENDER DISCUSSIONS
+        // ============================================================
+        function renderDiscussions() {
+            if (discussions.length === 0) {
+                discussionList.innerHTML =
+                    `<div class="empty-state">🌱 No discussions yet. Be the first to start one!</div>`;
+            } else {
+                discussionList.innerHTML = discussions.map(d => `
+                    <div class="discussion-item">
+                        <div class="d-head">
+                            <span>${d.title}</span>
+                            <span>${d.time}</span>
+                        </div>
+                        <div class="d-body">${d.body}</div>
+                        <div class="d-meta">
+                            <span>👤 ${d.author}</span>
+                            <span>💬 ${d.replies} replies</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            discussionCount.textContent = discussions.length;
+            const uniqueAuthors = new Set(discussions.map(d => d.author));
+            participantCount.textContent = uniqueAuthors.size;
+        }
+
+        // ============================================================
+        //  TOAST
+        // ============================================================
+        function showToast(msg, type = 'success') {
+            toast.textContent = msg;
+            toast.className = `toast ${type}`;
+            setTimeout(() => toast.classList.add('show'), 20);
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // ============================================================
+        //  AUTH
+        // ============================================================
+        function openModal(mode = 'signup') {
+            isLoginMode = (mode === 'login');
+            if (isLoginMode) {
+                authModalTitle.textContent = 'Welcome Back';
+                authModalSub.textContent = 'Log in to your BioLearn account';
+                authSubmitBtn.textContent = 'Log In';
+                authSwitchText.textContent = "Don't have an account?";
+                authSwitchLink.textContent = 'Sign Up';
+                authName.style.display = 'none';
+                authName.required = false;
+            } else {
+                authModalTitle.textContent = 'Create Account';
+                authModalSub.textContent = 'Join the BioLearn community';
+                authSubmitBtn.textContent = 'Sign Up';
+                authSwitchText.textContent = 'Already have an account?';
+                authSwitchLink.textContent = 'Log In';
+                authName.style.display = 'block';
+                authName.required = true;
+            }
+            authModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            authModal.classList.remove('active');
+            document.body.style.overflow = '';
+            authForm.reset();
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = authEmail.value.trim();
+            const password = authPassword.value.trim();
+            const name = authName.value.trim();
+
+            if (!email || !password) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+            if (!isLoginMode && !name) {
+                showToast('Please enter your full name.', 'error');
+                return;
+            }
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters.', 'error');
+                return;
+            }
+
+            if (!isLoginMode) {
+                currentUser = { name, email };
+                showToast(`🎉 Welcome, ${name}! You're now part of BioLearn.`);
+            } else {
+                const displayName = name || email.split('@')[0];
+                currentUser = { name: displayName, email };
+                showToast(`👋 Welcome back, ${displayName}!`);
+            }
+
+            updateUIForUser();
+            closeModal();
+        }
+
+        function updateUIForUser() {
+            if (currentUser) {
+                signupNavBtn.style.display = 'none';
+                userBadgeContainer.style.display = 'flex';
+                const initial = currentUser.name.charAt(0).toUpperCase();
+                userBadgeContainer.innerHTML = `
+                    <div class="user-badge">
+                        <div class="avatar">${initial}</div>
+                        <span>${currentUser.name}</span>
+                        <button class="logout" id="logoutBtn">✕</button>
+                    </div>
+                `;
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                signupNavBtn.style.display = 'block';
+                userBadgeContainer.style.display = 'none';
+                userBadgeContainer.innerHTML = '';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            updateUIForUser();
+            showToast('👋 You\'ve been logged out.');
+        }
+
+        // ============================================================
+        //  DISCUSSION POST
+        // ============================================================
+        function handleDiscussionSubmit(e) {
+            e.preventDefault();
+            const title = discussionTitle.value.trim();
+            const body = discussionBody.value.trim();
+
+            if (!title || !body) {
+                showToast('Please fill in both title and body.', 'error');
+                return;
+            }
+            if (!currentUser) {
+                showToast('Please sign up first to post a discussion.', 'error');
+                openModal('signup');
+                return;
+            }
+
+            const newDiscussion = {
+                id: discussionIdCounter++,
+                title,
+                body,
+                author: currentUser.name,
+                time: 'Just now',
+                replies: 0,
+            };
+            discussions.unshift(newDiscussion);
+            renderDiscussions();
+            discussionForm.reset();
+            showToast('✅ Discussion posted!');
+        }
+
+        // ============================================================
+        //  NAV / MOBILE
+        // ============================================================
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // ============================================================
+        //  EVENT LISTENERS
+        // ============================================================
+        signupNavBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal('signup');
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) closeModal();
+        });
+
+        authSwitchLink.addEventListener('click', () => {
+            openModal(isLoginMode ? 'signup' : 'login');
+        });
+
+        authForm.addEventListener('submit', handleAuthSubmit);
+
+        discussionForm.addEventListener('submit', handleDiscussionSubmit);
+
+        // Back to main app
+        backToAppBtn.addEventListener('click', () => {
+            topicPage.style.display = 'none';
+            mainApp.style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        // ============================================================
+        //  EVENT DELEGATION for EXPLORE button
+        // ============================================================
+        topicsGrid.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-explore');
+            if (btn) {
+                const id = parseInt(btn.dataset.id);
+                renderTopicPage(id);
+            }
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        renderTopics();
+        renderDiscussions();
+        updateUIForUser();
+
+        console.log('🧬 BioLearn loaded — Full page explore with massive content!');
+    </script>
+
+</body>
+</html>
